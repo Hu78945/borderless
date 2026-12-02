@@ -1,0 +1,100 @@
+/* eslint-disable */
+import * as types from './graphql';
+import type { TypedDocumentNode as DocumentNode } from '@graphql-typed-document-node/core';
+
+/**
+ * Map of all GraphQL operations in the project.
+ *
+ * This map has several performance disadvantages:
+ * 1. It is not tree-shakeable, so it will include all operations in the project.
+ * 2. It is not minifiable, so the string of a GraphQL query will be multiple times inside the bundle.
+ * 3. It does not support dead code elimination, so it will add unused operations.
+ *
+ * Therefore it is highly recommended to use the babel or swc plugin for production.
+ * Learn more about it here: https://the-guild.dev/graphql/codegen/plugins/presets/preset-client#reducing-bundle-size
+ */
+type Documents = {
+    "\n  query Me {\n    me {\n      role\n      companyName\n      employee {\n        id\n        fullName\n      }\n    }\n  }\n": typeof types.MeDocument,
+    "\n  query Directory($first: Int!, $after: String, $filter: EmployeeFilter) {\n    employees(first: $first, after: $after, filter: $filter) {\n      totalCount\n      pageInfo {\n        hasNextPage\n        endCursor\n      }\n      edges {\n        node {\n          id\n          fullName\n          jobTitle\n          email\n          country {\n            code\n            name\n          }\n        }\n      }\n    }\n  }\n": typeof types.DirectoryDocument,
+    "\n  query Employee($id: ID!) {\n    employee(id: $id) {\n      id\n      fullName\n      email\n      jobTitle\n      startDate\n      country {\n        name\n        currency\n      }\n      currentContract {\n        annualSalary\n        currency\n      }\n      contracts {\n        id\n        currency\n        annualSalary\n        startDate\n        endDate\n        isActive\n      }\n      payslips {\n        id\n        period\n        currency\n        gross\n        employerTax\n        incomeTax\n        net\n      }\n      leaveRequests {\n        id\n        leaveType\n        startDate\n        endDate\n        days\n        status\n      }\n    }\n  }\n": typeof types.EmployeeDocument,
+    "\n  query LeaveList($status: LeaveStatus, $first: Int!) {\n    leaveRequests(status: $status, first: $first) {\n      totalCount\n      edges {\n        node {\n          id\n          leaveType\n          startDate\n          endDate\n          days\n          reason\n          status\n          employee {\n            id\n            fullName\n            country {\n              name\n            }\n          }\n        }\n      }\n    }\n  }\n": typeof types.LeaveListDocument,
+    "\n  mutation SubmitLeave($input: LeaveRequestInput!) {\n    submitLeaveRequest(input: $input) {\n      __typename\n      ... on LeaveRequestSuccess {\n        leaveRequest {\n          id\n          days\n          status\n        }\n      }\n      ... on ValidationError {\n        message\n        fieldErrors {\n          field\n          message\n        }\n      }\n      ... on NotAllowedError {\n        message\n      }\n    }\n  }\n": typeof types.SubmitLeaveDocument,
+    "\n  mutation DecideLeave($id: ID!, $approve: Boolean!) {\n    decideLeaveRequest(id: $id, approve: $approve) {\n      __typename\n      ... on LeaveRequestSuccess {\n        leaveRequest {\n          id\n          status\n        }\n      }\n      ... on ValidationError {\n        message\n      }\n      ... on NotAllowedError {\n        message\n      }\n    }\n  }\n": typeof types.DecideLeaveDocument,
+    "\n  query PayrollRuns($first: Int!) {\n    payrollRuns(first: $first) {\n      totalCount\n      edges {\n        node {\n          id\n          period\n          currency\n          country {\n            code\n            name\n          }\n          totals {\n            headcount\n            gross\n            employerCost\n            net\n          }\n        }\n      }\n    }\n  }\n": typeof types.PayrollRunsDocument,
+    "\n  mutation RunPayroll($countryCode: String!, $period: Date!) {\n    runPayroll(countryCode: $countryCode, period: $period) {\n      __typename\n      ... on RunPayrollSuccess {\n        payrollRun {\n          id\n          period\n          country {\n            name\n          }\n          totals {\n            headcount\n          }\n        }\n      }\n      ... on ValidationError {\n        message\n      }\n      ... on NotAllowedError {\n        message\n      }\n    }\n  }\n": typeof types.RunPayrollDocument,
+    "\n  query PayrollRun($id: ID!) {\n    payrollRun(id: $id) {\n      id\n      period\n      currency\n      country {\n        name\n        employerTaxRate\n        incomeTaxRate\n      }\n      totals {\n        headcount\n        gross\n        employerTax\n        incomeTax\n        net\n        employerCost\n      }\n      payslips {\n        id\n        gross\n        employerTax\n        incomeTax\n        net\n        employee {\n          id\n          fullName\n          jobTitle\n        }\n      }\n    }\n  }\n": typeof types.PayrollRunDocument,
+    "\n  query Countries {\n    countries {\n      code\n      name\n      currency\n    }\n  }\n": typeof types.CountriesDocument,
+};
+const documents: Documents = {
+    "\n  query Me {\n    me {\n      role\n      companyName\n      employee {\n        id\n        fullName\n      }\n    }\n  }\n": types.MeDocument,
+    "\n  query Directory($first: Int!, $after: String, $filter: EmployeeFilter) {\n    employees(first: $first, after: $after, filter: $filter) {\n      totalCount\n      pageInfo {\n        hasNextPage\n        endCursor\n      }\n      edges {\n        node {\n          id\n          fullName\n          jobTitle\n          email\n          country {\n            code\n            name\n          }\n        }\n      }\n    }\n  }\n": types.DirectoryDocument,
+    "\n  query Employee($id: ID!) {\n    employee(id: $id) {\n      id\n      fullName\n      email\n      jobTitle\n      startDate\n      country {\n        name\n        currency\n      }\n      currentContract {\n        annualSalary\n        currency\n      }\n      contracts {\n        id\n        currency\n        annualSalary\n        startDate\n        endDate\n        isActive\n      }\n      payslips {\n        id\n        period\n        currency\n        gross\n        employerTax\n        incomeTax\n        net\n      }\n      leaveRequests {\n        id\n        leaveType\n        startDate\n        endDate\n        days\n        status\n      }\n    }\n  }\n": types.EmployeeDocument,
+    "\n  query LeaveList($status: LeaveStatus, $first: Int!) {\n    leaveRequests(status: $status, first: $first) {\n      totalCount\n      edges {\n        node {\n          id\n          leaveType\n          startDate\n          endDate\n          days\n          reason\n          status\n          employee {\n            id\n            fullName\n            country {\n              name\n            }\n          }\n        }\n      }\n    }\n  }\n": types.LeaveListDocument,
+    "\n  mutation SubmitLeave($input: LeaveRequestInput!) {\n    submitLeaveRequest(input: $input) {\n      __typename\n      ... on LeaveRequestSuccess {\n        leaveRequest {\n          id\n          days\n          status\n        }\n      }\n      ... on ValidationError {\n        message\n        fieldErrors {\n          field\n          message\n        }\n      }\n      ... on NotAllowedError {\n        message\n      }\n    }\n  }\n": types.SubmitLeaveDocument,
+    "\n  mutation DecideLeave($id: ID!, $approve: Boolean!) {\n    decideLeaveRequest(id: $id, approve: $approve) {\n      __typename\n      ... on LeaveRequestSuccess {\n        leaveRequest {\n          id\n          status\n        }\n      }\n      ... on ValidationError {\n        message\n      }\n      ... on NotAllowedError {\n        message\n      }\n    }\n  }\n": types.DecideLeaveDocument,
+    "\n  query PayrollRuns($first: Int!) {\n    payrollRuns(first: $first) {\n      totalCount\n      edges {\n        node {\n          id\n          period\n          currency\n          country {\n            code\n            name\n          }\n          totals {\n            headcount\n            gross\n            employerCost\n            net\n          }\n        }\n      }\n    }\n  }\n": types.PayrollRunsDocument,
+    "\n  mutation RunPayroll($countryCode: String!, $period: Date!) {\n    runPayroll(countryCode: $countryCode, period: $period) {\n      __typename\n      ... on RunPayrollSuccess {\n        payrollRun {\n          id\n          period\n          country {\n            name\n          }\n          totals {\n            headcount\n          }\n        }\n      }\n      ... on ValidationError {\n        message\n      }\n      ... on NotAllowedError {\n        message\n      }\n    }\n  }\n": types.RunPayrollDocument,
+    "\n  query PayrollRun($id: ID!) {\n    payrollRun(id: $id) {\n      id\n      period\n      currency\n      country {\n        name\n        employerTaxRate\n        incomeTaxRate\n      }\n      totals {\n        headcount\n        gross\n        employerTax\n        incomeTax\n        net\n        employerCost\n      }\n      payslips {\n        id\n        gross\n        employerTax\n        incomeTax\n        net\n        employee {\n          id\n          fullName\n          jobTitle\n        }\n      }\n    }\n  }\n": types.PayrollRunDocument,
+    "\n  query Countries {\n    countries {\n      code\n      name\n      currency\n    }\n  }\n": types.CountriesDocument,
+};
+
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ *
+ *
+ * @example
+ * ```ts
+ * const query = graphql(`query GetUser($id: ID!) { user(id: $id) { name } }`);
+ * ```
+ *
+ * The query argument is unknown!
+ * Please regenerate the types.
+ */
+export function graphql(source: string): unknown;
+
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  query Me {\n    me {\n      role\n      companyName\n      employee {\n        id\n        fullName\n      }\n    }\n  }\n"): (typeof documents)["\n  query Me {\n    me {\n      role\n      companyName\n      employee {\n        id\n        fullName\n      }\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  query Directory($first: Int!, $after: String, $filter: EmployeeFilter) {\n    employees(first: $first, after: $after, filter: $filter) {\n      totalCount\n      pageInfo {\n        hasNextPage\n        endCursor\n      }\n      edges {\n        node {\n          id\n          fullName\n          jobTitle\n          email\n          country {\n            code\n            name\n          }\n        }\n      }\n    }\n  }\n"): (typeof documents)["\n  query Directory($first: Int!, $after: String, $filter: EmployeeFilter) {\n    employees(first: $first, after: $after, filter: $filter) {\n      totalCount\n      pageInfo {\n        hasNextPage\n        endCursor\n      }\n      edges {\n        node {\n          id\n          fullName\n          jobTitle\n          email\n          country {\n            code\n            name\n          }\n        }\n      }\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  query Employee($id: ID!) {\n    employee(id: $id) {\n      id\n      fullName\n      email\n      jobTitle\n      startDate\n      country {\n        name\n        currency\n      }\n      currentContract {\n        annualSalary\n        currency\n      }\n      contracts {\n        id\n        currency\n        annualSalary\n        startDate\n        endDate\n        isActive\n      }\n      payslips {\n        id\n        period\n        currency\n        gross\n        employerTax\n        incomeTax\n        net\n      }\n      leaveRequests {\n        id\n        leaveType\n        startDate\n        endDate\n        days\n        status\n      }\n    }\n  }\n"): (typeof documents)["\n  query Employee($id: ID!) {\n    employee(id: $id) {\n      id\n      fullName\n      email\n      jobTitle\n      startDate\n      country {\n        name\n        currency\n      }\n      currentContract {\n        annualSalary\n        currency\n      }\n      contracts {\n        id\n        currency\n        annualSalary\n        startDate\n        endDate\n        isActive\n      }\n      payslips {\n        id\n        period\n        currency\n        gross\n        employerTax\n        incomeTax\n        net\n      }\n      leaveRequests {\n        id\n        leaveType\n        startDate\n        endDate\n        days\n        status\n      }\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  query LeaveList($status: LeaveStatus, $first: Int!) {\n    leaveRequests(status: $status, first: $first) {\n      totalCount\n      edges {\n        node {\n          id\n          leaveType\n          startDate\n          endDate\n          days\n          reason\n          status\n          employee {\n            id\n            fullName\n            country {\n              name\n            }\n          }\n        }\n      }\n    }\n  }\n"): (typeof documents)["\n  query LeaveList($status: LeaveStatus, $first: Int!) {\n    leaveRequests(status: $status, first: $first) {\n      totalCount\n      edges {\n        node {\n          id\n          leaveType\n          startDate\n          endDate\n          days\n          reason\n          status\n          employee {\n            id\n            fullName\n            country {\n              name\n            }\n          }\n        }\n      }\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  mutation SubmitLeave($input: LeaveRequestInput!) {\n    submitLeaveRequest(input: $input) {\n      __typename\n      ... on LeaveRequestSuccess {\n        leaveRequest {\n          id\n          days\n          status\n        }\n      }\n      ... on ValidationError {\n        message\n        fieldErrors {\n          field\n          message\n        }\n      }\n      ... on NotAllowedError {\n        message\n      }\n    }\n  }\n"): (typeof documents)["\n  mutation SubmitLeave($input: LeaveRequestInput!) {\n    submitLeaveRequest(input: $input) {\n      __typename\n      ... on LeaveRequestSuccess {\n        leaveRequest {\n          id\n          days\n          status\n        }\n      }\n      ... on ValidationError {\n        message\n        fieldErrors {\n          field\n          message\n        }\n      }\n      ... on NotAllowedError {\n        message\n      }\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  mutation DecideLeave($id: ID!, $approve: Boolean!) {\n    decideLeaveRequest(id: $id, approve: $approve) {\n      __typename\n      ... on LeaveRequestSuccess {\n        leaveRequest {\n          id\n          status\n        }\n      }\n      ... on ValidationError {\n        message\n      }\n      ... on NotAllowedError {\n        message\n      }\n    }\n  }\n"): (typeof documents)["\n  mutation DecideLeave($id: ID!, $approve: Boolean!) {\n    decideLeaveRequest(id: $id, approve: $approve) {\n      __typename\n      ... on LeaveRequestSuccess {\n        leaveRequest {\n          id\n          status\n        }\n      }\n      ... on ValidationError {\n        message\n      }\n      ... on NotAllowedError {\n        message\n      }\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  query PayrollRuns($first: Int!) {\n    payrollRuns(first: $first) {\n      totalCount\n      edges {\n        node {\n          id\n          period\n          currency\n          country {\n            code\n            name\n          }\n          totals {\n            headcount\n            gross\n            employerCost\n            net\n          }\n        }\n      }\n    }\n  }\n"): (typeof documents)["\n  query PayrollRuns($first: Int!) {\n    payrollRuns(first: $first) {\n      totalCount\n      edges {\n        node {\n          id\n          period\n          currency\n          country {\n            code\n            name\n          }\n          totals {\n            headcount\n            gross\n            employerCost\n            net\n          }\n        }\n      }\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  mutation RunPayroll($countryCode: String!, $period: Date!) {\n    runPayroll(countryCode: $countryCode, period: $period) {\n      __typename\n      ... on RunPayrollSuccess {\n        payrollRun {\n          id\n          period\n          country {\n            name\n          }\n          totals {\n            headcount\n          }\n        }\n      }\n      ... on ValidationError {\n        message\n      }\n      ... on NotAllowedError {\n        message\n      }\n    }\n  }\n"): (typeof documents)["\n  mutation RunPayroll($countryCode: String!, $period: Date!) {\n    runPayroll(countryCode: $countryCode, period: $period) {\n      __typename\n      ... on RunPayrollSuccess {\n        payrollRun {\n          id\n          period\n          country {\n            name\n          }\n          totals {\n            headcount\n          }\n        }\n      }\n      ... on ValidationError {\n        message\n      }\n      ... on NotAllowedError {\n        message\n      }\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  query PayrollRun($id: ID!) {\n    payrollRun(id: $id) {\n      id\n      period\n      currency\n      country {\n        name\n        employerTaxRate\n        incomeTaxRate\n      }\n      totals {\n        headcount\n        gross\n        employerTax\n        incomeTax\n        net\n        employerCost\n      }\n      payslips {\n        id\n        gross\n        employerTax\n        incomeTax\n        net\n        employee {\n          id\n          fullName\n          jobTitle\n        }\n      }\n    }\n  }\n"): (typeof documents)["\n  query PayrollRun($id: ID!) {\n    payrollRun(id: $id) {\n      id\n      period\n      currency\n      country {\n        name\n        employerTaxRate\n        incomeTaxRate\n      }\n      totals {\n        headcount\n        gross\n        employerTax\n        incomeTax\n        net\n        employerCost\n      }\n      payslips {\n        id\n        gross\n        employerTax\n        incomeTax\n        net\n        employee {\n          id\n          fullName\n          jobTitle\n        }\n      }\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  query Countries {\n    countries {\n      code\n      name\n      currency\n    }\n  }\n"): (typeof documents)["\n  query Countries {\n    countries {\n      code\n      name\n      currency\n    }\n  }\n"];
+
+export function graphql(source: string) {
+  return (documents as any)[source] ?? {};
+}
+
+export type DocumentType<TDocumentNode extends DocumentNode<any, any>> = TDocumentNode extends DocumentNode<  infer TType,  any>  ? TType  : never;

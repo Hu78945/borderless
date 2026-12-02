@@ -1,0 +1,53 @@
+.hero {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.hero h1 {
+  margin-bottom: var(--space-1);
+}
+
+.hero p {
+  margin: 0;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+}
+
+.salary {
+  margin: 0;
+  text-align: right;
+}
+
+.salary dt {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.salary dd {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 40rem) {
+  .hero {
+    grid-template-columns: auto 1fr;
+  }
+  .salary {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+}

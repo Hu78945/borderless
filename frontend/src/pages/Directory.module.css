@@ -1,0 +1,106 @@
+.filters {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-3);
+}
+
+/* Full-row items inside the card grid. */
+.count,
+.more,
+.loading {
+  grid-column: 1 / -1;
+}
+
+.count {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.more {
+  display: flex;
+  justify-content: center;
+  padding-top: var(--space-3);
+}
+
+.person {
+  position: relative;
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  padding: var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color 120ms ease, transform 120ms ease;
+}
+
+.person:hover,
+.person:focus-within {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: var(--text-sm);
+  color: var(--accent-text);
+  background: var(--accent-soft);
+}
+
+.meta {
+  display: grid;
+  min-width: 0;
+  font-size: var(--text-sm);
+}
+
+.meta > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.name {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* The whole card is the link's hit area; the focus ring stays on the card via :focus-within. */
+.name::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+
+.name:focus-visible {
+  outline: none;
+}
+
+.person:has(.name:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 36rem) {
+  .filters {
+    grid-template-columns: 1fr;
+  }
+}
