@@ -1,0 +1,243 @@
+type Contract {
+  id: ID!
+  countryCode: String!
+  currency: String!
+  annualSalary: Decimal!
+  startDate: Date!
+  endDate: Date
+  isActive: Boolean!
+}
+
+type Country {
+  code: String!
+  name: String!
+  currency: String!
+
+  """Illustrative flat rate, not tax law."""
+  employerTaxRate: Decimal!
+
+  """Illustrative flat rate, not tax law."""
+  incomeTaxRate: Decimal!
+  annualLeaveDays: Int!
+}
+
+"""Date (isoformat)"""
+scalar Date
+
+"""Date with time (isoformat)"""
+scalar DateTime
+
+"""Decimal (fixed-point)"""
+scalar Decimal
+
+type Employee {
+  id: ID!
+  fullName: String!
+  email: String!
+  jobTitle: String!
+  startDate: Date!
+  countryCode: String!
+  country: Country!
+  contracts: [Contract!]
+  currentContract: Contract
+
+  """Newest first."""
+  payslips: [Payslip!]
+
+  """Newest first."""
+  leaveRequests: [LeaveRequest!]
+}
+
+type EmployeeConnection {
+  edges: [EmployeeEdge!]!
+  pageInfo: PageInfo!
+
+  """
+  Total rows matching the filter (one extra COUNT query, only when asked).
+  """
+  totalCount: Int!
+}
+
+type EmployeeEdge {
+  cursor: String!
+  node: Employee!
+}
+
+input EmployeeFilter {
+  countryCode: String = null
+
+  """Case-insensitive match on name, title or email."""
+  search: String = null
+}
+
+type FieldError {
+  field: String!
+  message: String!
+}
+
+input HireEmployeeInput {
+  fullName: String!
+  email: String!
+  jobTitle: String!
+  countryCode: String!
+  annualSalary: Decimal!
+  startDate: Date!
+}
+
+union HireEmployeeResult = HireEmployeeSuccess | ValidationError | NotAllowedError
+
+type HireEmployeeSuccess {
+  employee: Employee!
+}
+
+type LeaveRequest {
+  id: ID!
+  leaveType: LeaveType!
+  startDate: Date!
+  endDate: Date!
+  days: Int!
+  reason: String!
+  status: LeaveStatus!
+  createdAt: DateTime!
+  employee: Employee!
+}
+
+type LeaveRequestConnection {
+  edges: [LeaveRequestEdge!]!
+  pageInfo: PageInfo!
+
+  """
+  Total rows matching the filter (one extra COUNT query, only when asked).
+  """
+  totalCount: Int!
+}
+
+type LeaveRequestEdge {
+  cursor: String!
+  node: LeaveRequest!
+}
+
+input LeaveRequestInput {
+  leaveType: LeaveType!
+  startDate: Date!
+  endDate: Date!
+  reason: String! = ""
+}
+
+union LeaveRequestResult = LeaveRequestSuccess | ValidationError | NotAllowedError
+
+type LeaveRequestSuccess {
+  leaveRequest: LeaveRequest!
+}
+
+enum LeaveStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum LeaveType {
+  ANNUAL
+  SICK
+  UNPAID
+}
+
+type Me {
+  role: Role!
+  companyName: String!
+  employee: Employee
+}
+
+type Mutation {
+  hireEmployee(input: HireEmployeeInput!): HireEmployeeResult!
+  submitLeaveRequest(input: LeaveRequestInput!): LeaveRequestResult!
+  decideLeaveRequest(id: ID!, approve: Boolean!): LeaveRequestResult!
+  runPayroll(countryCode: String!, period: Date!): RunPayrollResult!
+}
+
+type NotAllowedError {
+  message: String!
+}
+
+type PageInfo {
+  hasNextPage: Boolean!
+  endCursor: String
+}
+
+type PayrollRun {
+  id: ID!
+  period: Date!
+  currency: String!
+  countryCode: String!
+  createdAt: DateTime!
+  country: Country!
+  totals: PayrollTotals!
+  payslips: [Payslip!]!
+}
+
+type PayrollRunConnection {
+  edges: [PayrollRunEdge!]!
+  pageInfo: PageInfo!
+
+  """
+  Total rows matching the filter (one extra COUNT query, only when asked).
+  """
+  totalCount: Int!
+}
+
+type PayrollRunEdge {
+  cursor: String!
+  node: PayrollRun!
+}
+
+type PayrollTotals {
+  headcount: Int!
+  gross: Decimal!
+  employerTax: Decimal!
+  incomeTax: Decimal!
+  net: Decimal!
+
+  """Gross pay plus employer tax."""
+  employerCost: Decimal!
+}
+
+type Payslip {
+  id: ID!
+  period: Date!
+  currency: String!
+  gross: Decimal!
+  employerTax: Decimal!
+  incomeTax: Decimal!
+  net: Decimal!
+  employee: Employee!
+}
+
+type Query {
+  me: Me!
+  countries: [Country!]!
+
+  """The viewer's company directory."""
+  employees(first: Int! = 25, after: String = null, filter: EmployeeFilter = null): EmployeeConnection!
+  employee(id: ID!): Employee
+
+  """Admins: the company. Employees: own."""
+  leaveRequests(status: LeaveStatus = null, first: Int! = 25, after: String = null): LeaveRequestConnection!
+  payrollRuns(first: Int! = 25, after: String = null, countryCode: String = null): PayrollRunConnection!
+  payrollRun(id: ID!): PayrollRun
+}
+
+enum Role {
+  ADMIN
+  EMPLOYEE
+}
+
+union RunPayrollResult = RunPayrollSuccess | ValidationError | NotAllowedError
+
+type RunPayrollSuccess {
+  payrollRun: PayrollRun!
+}
+
+type ValidationError {
+  message: String!
+  fieldErrors: [FieldError!]!
+}

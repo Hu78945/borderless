@@ -64,9 +64,7 @@ class Employee(Base):
     country_code: Mapped[str] = mapped_column(ForeignKey("countries.code"), index=True)
     start_date: Mapped[date]
     # Directory pages are ordered by (full_name, id) within a company.
-    __table_args__ = (
-        Index("ix_employees_company_name", "company_id", "full_name", "id"),
-    )
+    __table_args__ = (Index("ix_employees_company_name", "company_id", "full_name", "id"),)
 
 
 class Contract(Base):

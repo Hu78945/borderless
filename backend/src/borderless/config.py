@@ -5,7 +5,7 @@ from dataclasses import dataclass
 @dataclass(frozen=True)
 class Settings:
     database_url: str = "postgresql+asyncpg://localhost:5432/borderless"
-    jwt_secret: str = "dev-only-secret-change-me"
+    jwt_secret: str = "dev-only-secret-change-me-in-production"  # >= 32 bytes for HS256
     # Off = every DataLoader batches one key and caches nothing: the N+1 baseline the benchmark measures.
     batching: bool = True
     max_depth: int = 8
