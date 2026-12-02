@@ -10,6 +10,7 @@ export default defineConfig({
     proxy: Object.fromEntries(['/graphql', '/auth', '/payroll-runs', '/health'].map((p) => [p, api])),
   },
   test: {
+    include: ['src/**/*.test.{ts,tsx}'],
     environment: 'jsdom',
     setupFiles: ['./src/test-setup.ts'],
     css: { modules: { classNameStrategy: 'non-scoped' } },
