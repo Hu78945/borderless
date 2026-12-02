@@ -5,7 +5,6 @@ import httpx
 import pytest
 from alembic.config import Config
 from sqlalchemy import event
-from sqlalchemy.pool import NullPool
 
 from alembic import command
 from borderless.config import Settings
@@ -27,7 +26,9 @@ def migrated_db():
 
 
 def make_app(**settings):
-    return create_app(Settings(database_url=TEST_DB, **settings), poolclass=NullPool)
+    # The app's own bounded pool (10 + 20 overflow), as in production. With NullPool the un-batched N+1 test
+    # opens one connection per concurrent resolver (200 at page size 40) and exceeds Postgres' default 100.
+    return create_app(Settings(database_url=TEST_DB, **settings))
 
 
 async def seeded(app, sizes=(12, 5)):
