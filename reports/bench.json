@@ -1,0 +1,66 @@
+{
+  "machine": "Darwin arm64, Python 3.12.16",
+  "seed": "240 + 30 synthetic employees, 3 payroll months",
+  "results": [
+    {
+      "batching": false,
+      "page_size": 25,
+      "employees_returned": 25,
+      "sql_statements_per_request": 126,
+      "requests": 200,
+      "p50_ms": 73.0,
+      "p95_ms": 126.1,
+      "mean_ms": 84.5
+    },
+    {
+      "batching": true,
+      "page_size": 25,
+      "employees_returned": 25,
+      "sql_statements_per_request": 5,
+      "requests": 200,
+      "p50_ms": 9.9,
+      "p95_ms": 47.0,
+      "mean_ms": 13.2
+    },
+    {
+      "batching": false,
+      "page_size": 50,
+      "employees_returned": 50,
+      "sql_statements_per_request": 251,
+      "requests": 200,
+      "p50_ms": 133.9,
+      "p95_ms": 175.5,
+      "mean_ms": 135.6
+    },
+    {
+      "batching": true,
+      "page_size": 50,
+      "employees_returned": 50,
+      "sql_statements_per_request": 5,
+      "requests": 200,
+      "p50_ms": 13.1,
+      "p95_ms": 50.8,
+      "mean_ms": 18.1
+    },
+    {
+      "batching": false,
+      "page_size": 100,
+      "employees_returned": 100,
+      "sql_statements_per_request": 501,
+      "requests": 200,
+      "p50_ms": 227.7,
+      "p95_ms": 287.6,
+      "mean_ms": 237.6
+    },
+    {
+      "batching": true,
+      "page_size": 100,
+      "employees_returned": 100,
+      "sql_statements_per_request": 5,
+      "requests": 200,
+      "p50_ms": 22.1,
+      "p95_ms": 66.9,
+      "mean_ms": 34.8
+    }
+  ]
+}
